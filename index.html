@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>FormPilot · HTML form checker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fa;color:#172442;font:16px/1.55 system-ui}main,nav{max-width:1160px;margin:auto;padding:0 5%}header{background:#172442;color:white}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{height:72px}strong{font-size:22px}strong span{color:#73e4cb}small{font-weight:600;letter-spacing:.05em}h1{font-size:clamp(32px,5vw,50px);line-height:1.1;letter-spacing:-.045em;margin:48px 0 12px}p{margin:6px 0 18px;color:#52617c}section{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:32px 0 20px}article{min-width:0;padding:24px;border:1px solid #dae0eb;border-radius:18px;background:white}h2{font-size:19px;margin:0}button{font:inherit;font-weight:600;color:#245199;background:#edf3ff;border:none;border-radius:9px;padding:9px 14px;cursor:pointer}button:hover{filter:brightness(.95)}button:disabled{opacity:.55;cursor:default}textarea{background:#122038;color:#dbf3ff;width:100%;resize:vertical;font:14px/1.7 monospace;padding:18px;border:none;border-radius:10px;min-height:310px;margin:18px 0;tab-size:2}#run{background:#10695e;color:white;flex:1}#status{color:#10695e;font-weight:700;margin-top:17px}li{padding:15px 0;border-top:1px solid #e4e9ef;overflow-wrap:anywhere}ul{list-style:none;padding:0;margin:0}li p{margin:4px 0;font-size:15px}li small{color:#97401e}footer{padding-bottom:40px;font-size:14px;color:#52617c}@media(max-width:760px){section{grid-template-columns:1fr}article{padding:16px}}@media print{header,button,article:first-child{display:none}section{display:block}li{break-inside:avoid}}
+</style>
+<header><nav><strong><span>✓</span> FormPilot</strong><small>OFFLINE  /  v0.1</small></nav></header>
+<main><h1>Check your form HTML</h1>
+<p>Spot missing labels, duplicate IDs and fields that may be left out when a form is sent.</p>
+<section>
+<article><div class="row"><h2><label for="source">HTML source</label></h2><button id="demo">Load example</button></div>
+<textarea name="source" spellcheck="false" id="source" placeholder="Paste a form here"></textarea>
+<div class="row"><button id="run">Check form</button><button id="clear">Clear</button></div></article>
+<article><div class="row"><h2>Results</h2><button id="save" disabled>Save JSON</button></div>
+<p role="status" id="status"></p><ul id="issues"></ul></article>
+</section>
+<footer>Runs in your browser. No form submissions or uploads. Static checks only. Use sample data and remove private details before sharing reports.</footer></main>
+<script src="audit.js"></script><script src="app.js"></script>
+</html>
